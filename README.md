@@ -38,7 +38,7 @@ $ curl -vk https://<alb-dns>/ -H "Host: store.example.com"
 <title>Welcome to nginx!</title>
 ```
 
-HTTP correctly redirects to HTTPS (ssl-redirect working as designed), and HTTPS serves the frontend through a verified TLS handshake against the ACM-imported certificate.
+HTTP correctly redirects to HTTPS (ssl-redirect working as designed), and the ALB terminates TLS with the ACM-imported certificate and serves the frontend. The certificate is self-signed for a test host name, so `-k` skips trust validation here; production would use an ACM-issued certificate for a real domain.
 
 ## Files
 
